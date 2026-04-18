@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="bg">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Request Desk</title>
+    <link rel="stylesheet" href="/static/style.css">
+  </head>
+  <body>
+    <div class="background-shape shape-a"></div>
+    <div class="background-shape shape-b"></div>
+
+    <main class="page">
+      <header class="hero card">
+        <p class="eyebrow">Network Programming Coursework University</p>
+        <h1>Request Desk</h1>
+        <p>
+          Python web app with front-end and back-end.
+          Submit a request, then view it instantly in the dashboard below.
+        </p>
+      </header>
+
+      <section class="layout">
+        <article class="card panel">
+          <h2>Send Request</h2>
+          <form id="request-form">
+            <label for="name">Name</label>
+            <input id="name" name="name" type="text" minlength="2" required>
+
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" required>
+
+            <div class="row">
+              <div>
+                <label for="topic">Topic</label>
+                <select id="topic" name="topic">
+                  <option value="general">General</option>
+                  <option value="bug">Bug</option>
+                  <option value="feature">Feature</option>
+                  <option value="support">Support</option>
+                  <option value="other">Other</option>
+                </select>
+              </div>
+              <div>
+                <label for="priority">Priority</label>
+                <select id="priority" name="priority">
+                  <option value="low">Low</option>
+                  <option value="medium" selected>Medium</option>
+                  <option value="high">High</option>
+                </select>
+              </div>
+            </div>
+
+            <label for="message">Message</label>
+            <textarea id="message" name="message" minlength="8" required></textarea>
+
+            <button type="submit" id="submit-btn">Submit Request</button>
+            <p id="form-status" class="status" aria-live="polite"></p>
+          </form>
+        </article>
+
+        <article class="card panel">
+          <h2>Dashboard</h2>
+          <div class="stats-grid">
+            <div class="stat">
+              <span>Total</span>
+              <strong id="total-count">0</strong>
+            </div>
+            <div class="stat">
+              <span>Pending</span>
+              <strong id="pending-count">0</strong>
+            </div>
+            <div class="stat">
+              <span>Resolved</span>
+              <strong id="resolved-count">0</strong>
+            </div>
+          </div>
+
+          <h3>Latest Requests</h3>
+          <ul id="latest-list" class="latest-list"></ul>
+        </article>
+      </section>
+
+      <section class="card table-panel">
+        <h2>All Requests</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Topic</th>
+                <th>Priority</th>
+                <th>Status</th>
+                <th>Created</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="requests-body"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>
